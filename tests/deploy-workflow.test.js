@@ -6,9 +6,10 @@ const deploy = readFileSync(new URL('../.github/workflows/deploy.yml', import.me
 
 describe('Cloudflare Pages deployment workflows', () =>
 {
-  it('CI tests and builds on pull requests and main without publishing', () =>
+  it('CI tests and builds on pull requests, not again on main, without publishing', () =>
   {
-    expect(ci).toMatch(/push:\s*\n\s*branches: \[main\]/);
+    expect(ci).toMatch(/^\s+pull_request:/m);
+    expect(ci).not.toMatch(/^\s+push:/m);
     expect(ci).toContain('run: npm test');
     expect(ci).toContain('run: npm run build');
     expect(ci).not.toMatch(/pages|deploy|id-token/);
